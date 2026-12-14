@@ -58,7 +58,7 @@ LoRA: первые 16 validation и 32 test-документа; промпт о�
 
 ```bash
 gh auth login
-gh repo clone SegFaultEnjoyer88005553535/russian-lm-lab
+gh repo clone SegmentationFaultDev/russian-lm-lab
 cd russian-lm-lab
 uv sync --locked
 gh release download v0.1.0 --pattern artifacts.tar.gz
