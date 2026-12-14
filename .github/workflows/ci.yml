@@ -1,0 +1,35 @@
+name: checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          version: "0.13.15"
+      - run: uv sync --locked
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - name: Download private release artifacts
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download v0.1.0 --pattern artifacts.tar.gz
+          tar -xzf artifacts.tar.gz
+          sha256sum -c artifacts/SHA256SUMS
+      - run: uv run pytest -q
+      - run: uv run python -m russian_lm_lab.evaluate
+      - run: docker build -t russian-lm-lab:ci .
+      - name: Smoke-test container
+        run: |
+          docker run -d --name smoke -p 127.0.0.1:8000:8000 russian-lm-lab:ci
+          for i in $(seq 1 60); do
+            if curl --fail http://127.0.0.1:8000/health; then break; fi
+            sleep 1
+          done
+          curl --fail http://127.0.0.1:8000/health
+          docker logs smoke
+          docker rm -f smoke
