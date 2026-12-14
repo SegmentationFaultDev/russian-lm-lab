@@ -1,0 +1,132 @@
+{
+  "steps": 2000,
+  "device": "mps",
+  "seed": 42,
+  "parameters": 855680,
+  "config": {
+    "vocab": 2048,
+    "dim": 128,
+    "heads": 4,
+    "layers": 3,
+    "context": 128
+  },
+  "train_tokens": 458716,
+  "history": [
+    {
+      "step": 100,
+      "train_nll": 5.68179988861084,
+      "validation_nll": 5.604383632540703
+    },
+    {
+      "step": 200,
+      "train_nll": 5.093337059020996,
+      "validation_nll": 5.029364764690399
+    },
+    {
+      "step": 300,
+      "train_nll": 4.753728866577148,
+      "validation_nll": 4.679055005311966
+    },
+    {
+      "step": 400,
+      "train_nll": 4.622573375701904,
+      "validation_nll": 4.438002213835716
+    },
+    {
+      "step": 500,
+      "train_nll": 4.318508148193359,
+      "validation_nll": 4.266486406326294
+    },
+    {
+      "step": 600,
+      "train_nll": 4.361651420593262,
+      "validation_nll": 4.139261946082115
+    },
+    {
+      "step": 700,
+      "train_nll": 4.065019607543945,
+      "validation_nll": 4.031667344272137
+    },
+    {
+      "step": 800,
+      "train_nll": 3.827500343322754,
+      "validation_nll": 3.9438673853874207
+    },
+    {
+      "step": 900,
+      "train_nll": 3.9042627811431885,
+      "validation_nll": 3.8614499121904373
+    },
+    {
+      "step": 1000,
+      "train_nll": 3.851719379425049,
+      "validation_nll": 3.8015743121504784
+    },
+    {
+      "step": 1100,
+      "train_nll": 3.8205766677856445,
+      "validation_nll": 3.7388017997145653
+    },
+    {
+      "step": 1200,
+      "train_nll": 3.6788482666015625,
+      "validation_nll": 3.7251781821250916
+    },
+    {
+      "step": 1300,
+      "train_nll": 3.504086494445801,
+      "validation_nll": 3.6736323162913322
+    },
+    {
+      "step": 1400,
+      "train_nll": 3.6349806785583496,
+      "validation_nll": 3.641561061143875
+    },
+    {
+      "step": 1500,
+      "train_nll": 3.4476099014282227,
+      "validation_nll": 3.608877547085285
+    },
+    {
+      "step": 1600,
+      "train_nll": 3.59628963470459,
+      "validation_nll": 3.5771419554948807
+    },
+    {
+      "step": 1700,
+      "train_nll": 3.224940776824951,
+      "validation_nll": 3.5729241743683815
+    },
+    {
+      "step": 1800,
+      "train_nll": 3.274993419647217,
+      "validation_nll": 3.5063876435160637
+    },
+    {
+      "step": 1900,
+      "train_nll": 3.242607593536377,
+      "validation_nll": 3.517248220741749
+    },
+    {
+      "step": 2000,
+      "train_nll": 3.1977758407592773,
+      "validation_nll": 3.488369196653366
+    }
+  ],
+  "test": {
+    "unigram": {
+      "nll": 6.702755928039551,
+      "perplexity": 814.6478451644664
+    },
+    "random_gpt": {
+      "nll": 7.6431088000535965,
+      "perplexity": 2086.2193846676814,
+      "tokens": 4096
+    },
+    "trained_gpt": {
+      "nll": 3.814185105264187,
+      "perplexity": 45.33979416524624,
+      "tokens": 4096
+    }
+  }
+}

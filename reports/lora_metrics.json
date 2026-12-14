@@ -1,0 +1,42 @@
+{
+  "model": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "steps": 80,
+  "seed": 42,
+  "device": "mps",
+  "test_documents": 32,
+  "validation_documents": 16,
+  "trainable_parameters": 540672,
+  "history": [
+    {
+      "step": 20,
+      "train_nll": 1.7074147462844849,
+      "validation_nll": 1.9819637124942004
+    },
+    {
+      "step": 40,
+      "train_nll": 1.8698103427886963,
+      "validation_nll": 1.9620036312390865
+    },
+    {
+      "step": 60,
+      "train_nll": 2.1336034536361694,
+      "validation_nll": 1.951941509504576
+    },
+    {
+      "step": 80,
+      "train_nll": 2.309459149837494,
+      "validation_nll": 1.9472414911386808
+    }
+  ],
+  "base": {
+    "response_nll": 2.2150028001393403,
+    "response_perplexity": 9.161434764866787,
+    "tokens": 2621
+  },
+  "lora": {
+    "response_nll": 2.1024058468239035,
+    "response_perplexity": 8.185840118779069,
+    "tokens": 2621
+  }
+}
